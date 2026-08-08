@@ -1,0 +1,99 @@
+# Configuration for Multilingual Cheque Intelligence Model
+
+# Model Architecture
+model:
+  backbone: "bert-base-multilingual-cased"  # Options: bert-base-multilingual-cased or other HF models
+  hidden_size: 768
+  num_layers: 12
+  num_heads: 12
+  intermediate_size: 3072
+  max_position_embeddings: 512
+  dropout: 0.1
+  use_image_features: true
+  image_encoder: "vit-base"  # Vision Transformer for image features
+  
+# Task Heads
+tasks:
+  language_identification:
+    enabled: true
+    num_languages: 5  # Tamil, Hindi, Telugu, Kannada, Malayalam
+    loss_weight: 0.2
+    
+  ocr_correction:
+    enabled: true
+    vocab_size: 50000
+    loss_weight: 0.3
+    
+  translation:
+    enabled: true
+    target_vocab_size: 30000
+    loss_weight: 0.3
+    
+  entity_extraction:
+    enabled: true
+    num_labels: 8  # PAYEE, AMOUNT_WORDS, DATE, BANK_NAME, ACCOUNT_NUMBER, IFSC, SIGNATURE, OTHER
+    loss_weight: 0.2
+
+# Training Configuration
+training:
+  batch_size: 16
+  learning_rate: 2e-5
+  num_epochs: 2
+  warmup_steps: 1000
+  gradient_accumulation_steps: 4
+  max_grad_norm: 1.0
+  save_steps: 500
+  eval_steps: 250
+  logging_steps: 50
+  resume_from_checkpoint: null
+  
+# Data Configuration
+data:
+  train_data_path: "data/train"
+  val_data_path: "data/val"
+  test_data_path: "data/test"
+  max_seq_length: 512
+  max_image_size: 224
+  
+# OCR Configuration
+ocr:
+  engine: "tesseract"  # Offline OCR
+  languages: ["tam", "hin", "tel", "kan", "mal", "eng"]
+  psm_mode: 6  # Page segmentation mode
+  
+# Augmentation
+augmentation:
+  ocr_noise_prob: 0.3
+  character_substitution_prob: 0.1
+  missing_char_prob: 0.05
+  line_break_prob: 0.1
+  mixed_language_prob: 0.15
+  
+# Languages
+languages:
+  - code: "ta"
+    name: "Tamil"
+    script: "Tamil"
+  - code: "hi"
+    name: "Hindi"
+    script: "Devanagari"
+  - code: "te"
+    name: "Telugu"
+    script: "Telugu"
+  - code: "kn"
+    name: "Kannada"
+    script: "Kannada"
+  - code: "ml"
+    name: "Malayalam"
+    script: "Malayalam"
+
+# Paths
+paths:
+  model_dir: "models"
+  checkpoint_dir: "checkpoints"
+  log_dir: "logs"
+  data_dir: "data"
+  
+# Device
+device: "cpu"  # Use CPU since this environment does not have CUDA
+

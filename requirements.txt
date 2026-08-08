@@ -1,0 +1,18 @@
+flask>=2.3.0
+opencv-python-headless>=4.8.0
+numpy>=1.24.0
+pytesseract>=0.3.10
+Pillow>=10.0.0
+Werkzeug>=2.3.0
+
+torch
+transformers
+sentencepiece
+sacremoses
+
+# Recommended for higher accuracy OCR (models will be cached locally; runtime can stay offline)
+easyocr>=1.7.0
+
+# Recommended for PDF -> image rendering (offline)
+pymupdf>=1.23.0
+

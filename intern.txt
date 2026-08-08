@@ -1,0 +1,8 @@
+cd "C:\Users\Admin\OneDrive\Desktop\intern"
+.\.venv\Scripts\python.exe scripts\train.py --config config.yaml --device cpu
+
+
+9524519211 name laptop model serial number mac address 
+
+cd c:\Users\Admin\OneDrive\Desktop\intern
+python document_intelligence_app.py
